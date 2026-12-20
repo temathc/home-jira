@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172641">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Домашняя Jira</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <aside id="rail" aria-label="Боковая панель">
+    <div class="brand"><img alt="" width="34" height="34" src="icon.svg">Домашняя Jira<button data-do="menu" class="icon mobile" aria-label="Закрыть меню" data-ico="x"></button></div>
+    <div id="nav"></div>
+    <div class="spacer"></div>
+    <svg id="city" viewBox="0 0 240 140" aria-hidden="true">
+      <circle cx="163" cy="50" r="32" fill="#435b90"/>
+      <path d="M0 94 32 73 58 86 99 59 141 88 171 72 201 85 240 56V140H0Z" fill="#293d65"/>
+      <path d="M0 57 26 78V67h8v17l11 9v47H0ZM37 106 88 71l23 18v51H37Zm96-5 27-25 34 27v37h-61Zm57-16 31-23 19 11v67h-50Z" fill="#38507d"/>
+      <path d="m0 113 29-19 34 22v24H0Zm73-7 47-36 45 36v34H73Zm97 9 44-31 26 19v37h-70Z" fill="#203257"/>
+      <path d="M139 82v-9h8v15M61 114l59-44 47 36M162 119l52-35 26 19M0 113l29-19 30 19" fill="none" stroke="#607da8" stroke-width="1.6"/>
+      <path fill="#ffcc83" d="M16 87h5v9h-5zM24 87h5v9h-5zm81 23h7v10h-7zm10 0h7v10h-7zm10 0h7v10h-7zm82-1h6v10h-6zm9 0h6v10h-6z"/>
+      <path stroke="#b1c8ee" d="M57 41v6m-3-3h6m40-15v5m-2.5-2.5h5M212 26v6m-3-3h6M30 23h2m93 24h2m-87 9h2m153 1h2"/>
+    </svg>
+    <div class="foot">
+      <button data-do="storage"><span data-ico="database"></span>Данные и копии</button>
+      <button data-do="theme" id="theme"></button>
+    </div>
+  </aside>
+  <button id="shade" data-do="menu" aria-label="Закрыть меню"></button>
+  <main>
+    <header>
+      <button class="icon mobile" data-do="menu" data-ico="menu" aria-label="Меню"></button>
+      <div id="crumb"></div>
+      <label class="search"><span data-ico="search"></span><input id="search" type="search" placeholder="Поиск задач" aria-label="Поиск задач"><kbd>/</kbd></label>
+      <button class="primary" data-do="new" id="new"><span data-ico="plus"></span><span class="desktop">Создать задачу</span><span class="mobile">Задача</span></button>
+    </header>
+    <div id="error" role="alert" hidden></div>
+    <div class="page">
+      <div id="heading"></div>
+      <nav id="tabs" aria-label="Виды задач"></nav>
+      <div id="toolbar"></div>
+      <section id="workspace" aria-label="Задачи"></section>
+    </div>
+  </main>
+  <dialog id="dialog" aria-labelledby="modal-heading"></dialog>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+  <div id="toast" role="status" hidden></div>
+  <noscript>Для работы доски включи JavaScript.</noscript>
+</body>
+</html>
